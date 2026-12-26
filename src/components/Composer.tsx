@@ -192,7 +192,7 @@ export function Composer({
           onPaste={handlePaste}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder="Message Atelier… (attach files or type /subagent Role: task)"
+          placeholder="Message Govindhan… (attach files or type /subagent Role: task)"
           className="w-full resize-none bg-transparent px-4 pb-2 pt-3.5 text-[15px] leading-relaxed outline-none"
           style={{ color: 'var(--text-primary)', maxHeight: '220px' }}
         />

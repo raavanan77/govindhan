@@ -122,7 +122,7 @@ export function Sidebar({
             className="font-serif-claude text-lg font-medium tracking-tight truncate"
             style={{ color: 'var(--text-primary)' }}
           >
-            Atelier
+            Govindhan
           </span>
         </div>
         <button

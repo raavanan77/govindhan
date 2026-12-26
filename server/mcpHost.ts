@@ -83,7 +83,7 @@ class McpHost {
     serverInfo?: { name?: string; version?: string };
   }> {
     const client = new Client(
-      { name: 'atelier-chat-host', version: '1.0.0' },
+      { name: 'govindhan-chat-host', version: '1.0.0' },
       { capabilities: {} }
     );
 

@@ -123,7 +123,7 @@ export function App() {
         api.listModels().then((r) => setModels(r.models || [])).catch(() => {});
         api.listAgents().then((r) => setAgents(r.agents || [])).catch(() => {});
       } catch (err) {
-        console.error('Failed to initialize Atelier:', err);
+        console.error('Failed to initialize Govindhan:', err);
       }
     })();
   }, []);

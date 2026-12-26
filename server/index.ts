@@ -99,7 +99,7 @@ function mergeSettings(settings: AppSettings, overrides: ChatOverrides) {
 // ---------------------------------------------------------------------------
 
 app.get('/api/health', (_req: Request, res: Response) => {
-  res.json({ ok: true, service: 'atelier-mcp-chat-server' });
+  res.json({ ok: true, service: 'govindhan-mcp-chat-server' });
 });
 
 app.get('/api/mcp/status', async (req: Request, res: Response) => {
@@ -685,13 +685,13 @@ if (existsSync(distDir)) {
 }
 
 const httpServer = app.listen(PORT, '127.0.0.1', () => {
-  console.log(`[atelier-server] Running on http://127.0.0.1:${PORT}`);
+  console.log(`[govindhan-server] Running on http://127.0.0.1:${PORT}`);
   // Warm up MCP connection in background without blocking startup
   mcpHost.getStatus(false).then((st) => {
     if (st.connected) {
-      console.log(`[atelier-server] Connected to MCP "${st.activeServerName}" (${st.availableTools.length} tools)`);
+      console.log(`[govindhan-server] Connected to MCP "${st.activeServerName}" (${st.availableTools.length} tools)`);
     } else {
-      console.warn(`[atelier-server] MCP connection pending/unavailable: ${st.error}`);
+      console.warn(`[govindhan-server] MCP connection pending/unavailable: ${st.error}`);
     }
   });
 });

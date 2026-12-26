@@ -1,4 +1,4 @@
-# Atelier — Claude-Themed AI Chat with Pluggable MCP Backend
+# Govindhan — Claude-Themed AI Chat with Pluggable MCP Backend
 
 A React + TypeScript AI chat application styled with the warm Claude palette (parchment light & charcoal dark modes). Every user turn and sub-agent execution flows through a **real Model Context Protocol (MCP) server**—defaulting to a standalone `agy` CLI MCP server (`mcp-server/index.ts`) that can be replaced with **any** AI MCP server via `mcp.config.json` or the in-app **Settings → MCP Backend** panel.
 

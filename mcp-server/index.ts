@@ -69,7 +69,7 @@ interface AgyRunResult {
 
 const server = new McpServer(
   {
-    name: 'atelier-agy-mcp-server',
+    name: 'govindhan-agy-mcp-server',
     version: '1.0.0',
   },
   {
@@ -1064,10 +1064,10 @@ server.tool(
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error(`[atelier-agy-mcp-server] Ready on stdio (binary: ${AGY_BIN})`);
+  console.error(`[govindhan-agy-mcp-server] Ready on stdio (binary: ${AGY_BIN})`);
 }
 
 main().catch((err) => {
-  console.error('[atelier-agy-mcp-server] Fatal error:', err);
+  console.error('[govindhan-agy-mcp-server] Fatal error:', err);
   process.exit(1);
 });
