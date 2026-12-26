@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* Claude-authentic Warm Parchment (Light) & Warm Charcoal (Dark) Design Tokens */
+:root {
+  --bg-canvas: #FAF9F5;
+  --bg-sidebar: #F3F1EA;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #EAE6DC;
+  --bg-active: #E4DFD3;
+  --bg-user-bubble: #EFECE4;
+  --bg-input: #FFFFFF;
+  --bg-code: #1E1D1B;
+  --bg-code-header: #2A2825;
+  --bg-soft-accent: rgba(217, 119, 87, 0.12);
+  --bg-soft-accent-strong: rgba(217, 119, 87, 0.19);
+  --bg-success-soft: rgba(45, 138, 94, 0.12);
+  --bg-danger-soft: rgba(192, 57, 43, 0.11);
+  --bg-warn-soft: rgba(180, 120, 30, 0.12);
+
+  --border-subtle: #E5E1D8;
+  --border-strong: #D5CFC2;
+  --border-focus: #D97757;
+
+  --text-primary: #1F1E1D;
+  --text-secondary: #5E5952;
+  --text-muted: #8B847A;
+  --text-inverse: #FAF9F5;
+
+  --accent: #D97757;
+  --accent-hover: #C6613F;
+  --success: #2D8A5E;
+  --danger: #C0392B;
+  --warn: #A86D14;
+
+  --shadow-composer: 0 2px 12px rgba(31, 30, 29, 0.06), 0 0 0 1px var(--border-subtle);
+  --shadow-composer-focus: 0 4px 20px rgba(31, 30, 29, 0.09), 0 0 0 1.5px rgba(217, 119, 87, 0.55);
+  --shadow-modal: 0 20px 60px rgba(31, 30, 29, 0.18), 0 0 0 1px var(--border-subtle);
+  --shadow-pop: 0 8px 28px rgba(31, 30, 29, 0.12), 0 0 0 1px var(--border-subtle);
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  --bg-canvas: #262624;
+  --bg-sidebar: #1F1F1D;
+  --bg-elevated: #30302E;
+  --bg-hover: #383734;
+  --bg-active: #41403C;
+  --bg-user-bubble: #353430;
+  --bg-input: #30302E;
+  --bg-code: #181816;
+  --bg-code-header: #232220;
+  --bg-soft-accent: rgba(217, 119, 87, 0.16);
+  --bg-soft-accent-strong: rgba(217, 119, 87, 0.25);
+  --bg-success-soft: rgba(74, 189, 131, 0.15);
+  --bg-danger-soft: rgba(232, 93, 76, 0.16);
+  --bg-warn-soft: rgba(226, 170, 68, 0.16);
+
+  --border-subtle: #3B3A36;
+  --border-strong: #4C4A45;
+  --border-focus: #D97757;
+
+  --text-primary: #ECEAE4;
+  --text-secondary: #B1ACA2;
+  --text-muted: #827D74;
+  --text-inverse: #1F1E1D;
+
+  --accent: #D97757;
+  --accent-hover: #E2886B;
+  --success: #4ABD83;
+  --danger: #E85D4C;
+  --warn: #E2AA44;
+
+  --shadow-composer: 0 2px 14px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--border-subtle);
+  --shadow-composer-focus: 0 4px 24px rgba(0, 0, 0, 0.36), 0 0 0 1.5px rgba(217, 119, 87, 0.65);
+  --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-subtle);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border-subtle);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-claude {
+  font-family: var(--font-serif);
+}
+
+.font-mono-claude {
+  font-family: var(--font-mono);
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Markdown prose styles tuned to Claude aesthetic */
+.prose-claude {
+  color: var(--text-primary);
+  line-height: 1.65;
+  word-wrap: break-word;
+}
+
+.prose-claude p {
+  margin: 0 0 0.85em 0;
+}
+
+.prose-claude p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-claude h1,
+.prose-claude h2,
+.prose-claude h3,
+.prose-claude h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1.2em 0 0.45em 0;
+  line-height: 1.28;
+}
+
+.prose-claude h1 { font-size: 1.45em; }
+.prose-claude h2 { font-size: 1.25em; }
+.prose-claude h3 { font-size: 1.1em; }
+
+.prose-claude ul,
+.prose-claude ol {
+  margin: 0.4em 0 0.9em 0;
+  padding-left: 1.5em;
+}
+
+.prose-claude ul { list-style-type: disc; }
+.prose-claude ol { list-style-type: decimal; }
+.prose-claude li { margin-bottom: 0.3em; }
+.prose-claude li > p { margin-bottom: 0.25em; }
+
+.prose-claude blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 0.85em 0;
+  padding: 0.25em 0 0.25em 1em;
+  color: var(--text-secondary);
+  background: var(--bg-soft-accent);
+  border-radius: 0 6px 6px 0;
+}
+
+.prose-claude hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.3em 0;
+}
+
+.prose-claude a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-claude table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 0.92em;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.prose-claude th,
+.prose-claude td {
+  padding: 0.5em 0.75em;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.prose-claude th {
+  background: var(--bg-sidebar);
+  font-weight: 600;
+}
+
+.prose-claude tr:last-child td {
+  border-bottom: none;
+}
+
+.prose-claude :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--bg-hover);
+  color: var(--accent-hover);
+  padding: 0.14em 0.38em;
+  border-radius: 5px;
+}
+
+.dark .prose-claude :not(pre) > code {
+  color: #E79678;
+}
+
+.prose-claude pre {
+  margin: 0;
+  background: var(--bg-code);
+  color: #EAE6DC;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  line-height: 1.55;
+  overflow-x: auto;
+  padding: 0.95em 1.05em;
+}
+
+.prose-claude pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Warm highlight.js token palette for dark code blocks */
+.hljs-comment, .hljs-quote { color: #8A8478; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-subst { color: #E28B6B; }
+.hljs-string, .hljs-doctag, .hljs-template-variable { color: #A6C68C; }
+.hljs-title, .hljs-section, .hljs-selector-id { color: #E7C07B; }
+.hljs-number, .hljs-literal, .hljs-variable { color: #D49A6A; }
+.hljs-type, .hljs-class .hljs-title, .hljs-built_in { color: #8DB8C8; }
+.hljs-attr, .hljs-attribute { color: #C9B29B; }
+.hljs-symbol, .hljs-bullet, .hljs-link { color: #D97757; }
+.hljs-deletion { color: #E87D70; }
+.hljs-addition { color: #8BC9A0; }
+
+/* Streaming cursor pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.3s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.22s ease-out forwards;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2.2s linear infinite;
+}

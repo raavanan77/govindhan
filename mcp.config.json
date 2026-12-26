@@ -1,0 +1,24 @@
+{
+  "activeServerId": "agy-cli",
+  "servers": [
+    {
+      "id": "agy-cli",
+      "name": "Antigravity CLI (agy)",
+      "description": "Default local MCP server invoking the agy CLI for each chat turn and sub-agent run.",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "tsx",
+        "mcp-server/index.ts"
+      ],
+      "env": {},
+      "tools": {
+        "chat": "chat_send",
+        "subagent": "run_subagent",
+        "listModels": "list_models",
+        "listAgents": "list_agents",
+        "health": "health_check"
+      }
+    }
+  ]
+}
